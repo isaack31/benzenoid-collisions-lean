@@ -40,6 +40,8 @@ if [ "$mode" = scores ] || [ "$mode" = all ]; then
     diff -u ../census.txt "$scratch/census"
     python3 records.py "$scratch/rows" > "$scratch/Records.lean"
     compile_module Scores
+    # The generated file is outside the checkout. Keep elan on the same release.
+    cp "$root/lean-toolchain" "$scratch/lean-toolchain"
     (cd "$scratch" && lean -j1 -s65536 Records.lean)
 fi
 
