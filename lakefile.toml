@@ -1,0 +1,26 @@
+name = "BenzenoidCollisions"
+version = "1.0.0"
+defaultTargets = ["BenzenoidFinite", "BenzenoidFamily"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "BenzenoidFinite"
+srcDir = "benzenoids/lean"
+roots = [
+  "Benz10", "Benz11", "Benz9", "Benzenoid", "Distances",
+  "GraphAudit", "Results", "Scores", "Transfer", "TransferAudit",
+]
+
+[[lean_lib]]
+name = "BenzenoidFamily"
+srcDir = "benzenoids/lean/family"
+roots = [
+  "Bonds", "Comparisons", "Family", "FamilyAudit", "Geometry",
+  "MatchCell", "MatchIndex", "MatchJoin", "MatchStrip", "MatchSum",
+  "MatchWing", "MatchWingBase", "MatchingFamily", "Noniso", "Paths",
+  "Polynomials", "StripDefs", "StripMetric", "Transport", "Wing",
+]
